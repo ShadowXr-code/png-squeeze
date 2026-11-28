@@ -764,7 +764,7 @@ function optimalDeflate(data) {
   // Longer hash chains find far better matches in repetitive data (flat and
   // grey images), where the chains are long; rich and alpha data is larger
   // and less repetitive, so a shorter chain keeps the time in budget.
-  const maxChain = n < 1000000 ? 512 : n < 3000000 ? 256 : 128;
+  const maxChain = n < 1000000 ? 256 : n < 3000000 ? 256 : 128;
   const m = findMatches(data, maxChain);
   const fixedLitCost = costsFromLengths(FIXED_LIT);
   const fixedDistCost = costsFromLengths(FIXED_DIST);
